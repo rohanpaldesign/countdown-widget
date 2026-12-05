@@ -1,0 +1,57 @@
+<Window
+    x:Class="CountdownWidget.Views.CardWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Countdown"
+    Width="264"
+    SizeToContent="Height"
+    AllowsTransparency="True"
+    Background="Transparent"
+    ResizeMode="NoResize"
+    ShowActivated="False"
+    ShowInTaskbar="False"
+    WindowStartupLocation="Manual"
+    WindowStyle="None">
+    <Border
+        x:Name="Card"
+        Margin="12"
+        Padding="18,14,18,14"
+        Background="{DynamicResource WidgetBackgroundBrush}"
+        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="10"
+        Cursor="Hand"
+        MouseLeftButtonDown="Card_MouseLeftButtonDown"
+        ToolTip="Click to switch format · drag to move · right-click for options">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="14" Direction="270" Opacity="0.28" ShadowDepth="3" />
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock
+                x:Name="TitleText"
+                FontSize="13"
+                FontWeight="SemiBold"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                TextTrimming="CharacterEllipsis" />
+            <Viewbox
+                Margin="0,2,0,0"
+                HorizontalAlignment="Left"
+                Stretch="Uniform"
+                StretchDirection="DownOnly">
+                <TextBlock FontFamily="Segoe UI Variable Display, Segoe UI">
+                    <Run x:Name="ValueRun" FontSize="40" FontWeight="SemiBold" />
+                    <Run
+                        x:Name="UnitRun"
+                        FontSize="15"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </TextBlock>
+            </Viewbox>
+            <TextBlock
+                x:Name="FooterText"
+                Margin="0,2,0,0"
+                FontSize="12"
+                Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+    </Border>
+</Window>

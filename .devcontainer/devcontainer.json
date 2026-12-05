@@ -1,0 +1,10 @@
+{
+  "name": "countdown-widget",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:8.0",
+  "postCreateCommand": "dotnet test tests/CountdownWidget.Tests",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-dotnettools.csdevkit"]
+    }
+  }
+}
