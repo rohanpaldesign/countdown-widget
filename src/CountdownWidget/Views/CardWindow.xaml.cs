@@ -28,6 +28,11 @@ public partial class CardWindow : Window
 
         model.PropertyChanged += OnModelChanged;
         SourceInitialized += (_, _) => DesktopPin.Pin(this);
+        Loaded += (_, _) =>
+        {
+            // Never act as the app's main window (see App.ApplyTheme): keep the margin transparent.
+            if (ReferenceEquals(Application.Current.MainWindow, this)) Application.Current.MainWindow = null;
+        };
         Closed += (_, _) => model.PropertyChanged -= OnModelChanged;
     }
 
