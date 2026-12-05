@@ -185,6 +185,10 @@ public partial class App : Application
 
     private void ApplyTheme()
     {
+        // WPF-UI paints a Mica backdrop onto Application.MainWindow when it applies a theme.
+        // WPF makes the first window created the MainWindow, which is a card; the backdrop would
+        // fill the card's transparent margin with a grey box. Only the settings window may be main.
+        MainWindow = _settings;
         ApplicationThemeManager.ApplySystemTheme(true);
         var bg = TryFindResource("ApplicationBackgroundColor") is Color c ? c : Color.FromRgb(0x20, 0x20, 0x20);
         var brush = new SolidColorBrush(Color.FromArgb(0xF0, bg.R, bg.G, bg.B));
@@ -251,6 +255,7 @@ public partial class App : Application
         if (_settings is null)
         {
             _settings = new SettingsWindow();
+            MainWindow = _settings;
             _settings.Closed += (_, _) => { _settings = null; SaveNow(); };
             _settings.Show();
         }
